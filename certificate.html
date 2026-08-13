@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate | Satyam Sivam Barik</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(100, 60, 255, 0.12),
+                    transparent 35%
+                ),
+                #050507;
+
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+
+        .certificate-header {
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+            background: rgba(5,5,7,0.85);
+
+            backdrop-filter: blur(15px);
+        }
+
+        .brand {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .back-btn {
+            color: #aaa;
+            text-decoration: none;
+
+            padding: 10px 16px;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            color: white;
+
+            border-color: #8055ff;
+
+            background: rgba(128,85,255,0.08);
+        }
+
+        /* CONTENT */
+
+        .certificate-container {
+            width: 92%;
+            max-width: 1250px;
+
+            margin: 40px auto;
+        }
+
+        .certificate-title {
+            margin-bottom: 20px;
+        }
+
+        .certificate-title span {
+            color: #8662ff;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 2px;
+        }
+
+        .certificate-title h1 {
+            margin-top: 8px;
+
+            font-size: 28px;
+        }
+
+        /* PDF VIEWER */
+
+        .certificate-viewer {
+            width: 100%;
+            height: calc(100vh - 190px);
+
+            min-height: 600px;
+
+            overflow: hidden;
+
+            border-radius: 18px;
+
+            border: 1px solid rgba(255,255,255,0.1);
+
+            background: #111;
+
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.4);
+        }
+
+        .certificate-viewer iframe {
+            width: 100%;
+            height: 100%;
+
+            border: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .certificate-header {
+                padding: 0 5%;
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .back-btn {
+                padding: 8px 12px;
+
+                font-size: 12px;
+            }
+
+            .certificate-container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .certificate-title h1 {
+                font-size: 21px;
+            }
+
+            .certificate-viewer {
+                height: 75vh;
+                min-height: 450px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="certificate-header">
+
+        <div class="brand">
+            Satyam Sivam Barik
+        </div>
+
+        <a
+            href="index.html#certifications"
+            class="back-btn"
+        >
+            ← Back to Portfolio
+        </a>
+
+    </header>
+
+
+    <main class="certificate-container">
+
+        <div class="certificate-title">
+
+            <span>CERTIFICATION</span>
+
+            <h1 id="certificateTitle">
+                Certificate
+            </h1>
+
+        </div>
+
+
+        <div class="certificate-viewer">
+
+            <iframe
+                id="certificateFrame"
+                title="Certificate Viewer">
+            </iframe>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const file =
+            params.get("file");
+
+        const title =
+            params.get("title");
+
+
+        if (file) {
+
+            document.getElementById(
+                "certificateFrame"
+            ).src =
+                "assets/certificates/" +
+                encodeURIComponent(file);
+
+        }
+
+
+        if (title) {
+
+            document.getElementById(
+                "certificateTitle"
+            ).textContent =
+                title;
+
+            document.title =
+                title + " | Satyam Sivam Barik";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
