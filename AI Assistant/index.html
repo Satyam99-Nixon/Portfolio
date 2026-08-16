@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Satyam AI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="AI Assistant/style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         AI ASSISTANT
+         ========================================= -->
+
+    <div class="ai-assistant" id="aiAssistant">
+
+        <!-- Header -->
+        <div class="ai-header">
+
+            <div class="ai-profile">
+
+                <div class="ai-avatar">
+                    ✦
+                </div>
+
+                <div class="ai-profile-info">
+
+                    <h3>Satyam AI</h3>
+
+                    <span class="ai-status">
+                        <i></i>
+                        Online
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeBtn"
+                type="button"
+                aria-label="Close AI Assistant">
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- =========================================
+             CHAT AREA
+             ========================================= -->
+
+        <div class="chat-area" id="chatArea">
+
+            <!-- Initial AI Message -->
+            <div class="message ai-message">
+
+                <div class="message-avatar">
+                    ✦
+                </div>
+
+                <div class="message-content">
+
+                    <p>
+                        Hi 👋 I'm Satyam's AI Assistant.
+                    </p>
+
+                    <p>
+                        Ask me anything about Satyam, his skills,
+                        projects, certifications or experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             QUICK QUESTIONS
+             ========================================= -->
+
+        <div class="quick-actions">
+
+            <button
+                type="button"
+                onclick="sendQuickMessage('Tell me about Satyam')">
+                👨‍💻 About Satyam
+            </button>
+
+            <button
+                type="button"
+                onclick="sendQuickMessage('What are Satyam skills?')">
+                ⚡ Skills
+            </button>
+
+            <button
+                type="button"
+                onclick="sendQuickMessage('Show me Satyam projects')">
+                🚀 Projects
+            </button>
+
+            <button
+                type="button"
+                onclick="sendQuickMessage('How can I contact Satyam?')">
+                📩 Contact
+            </button>
+
+        </div>
+
+
+        <!-- =========================================
+             CHAT INPUT
+             ========================================= -->
+
+        <div class="chat-input">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask me anything..."
+                autocomplete="off"
+            >
+
+            <button
+                id="sendBtn"
+                type="button"
+                aria-label="Send message">
+                ➤
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         FLOATING OPEN BUTTON
+         ========================================= -->
+
+    <button
+        class="ai-floating-btn"
+        id="openBtn"
+        type="button"
+        aria-label="Open Satyam AI">
+        ✦
+    </button>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+         ========================================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

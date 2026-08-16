@@ -515,6 +515,14 @@ body::before {
     box-shadow:
         0 0 50px rgba(111,65,255,0.35);
 }
+.profile-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 50%;
+    display: block;
+}
 
 .profile-info {
     text-align: center;
@@ -2395,5 +2403,108 @@ background-clip: text;
 
     .certificate-card {
         min-height: auto;
+    }
+}
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-section {
+    max-width: 1165px;
+    margin: 0 auto;
+    padding: 100px 0 120px;
+}
+
+.contact-section .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.contact-section .section-label {
+    display: inline-block;
+    color: #8b5cf6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.contact-section .section-header h2 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin: 0 0 15px;
+    color: #fff;
+}
+
+.contact-section .section-header p {
+    color: #999;
+    font-size: 16px;
+    margin: 0 auto;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-decoration: none;
+    color: #fff;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
+
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139, 92, 246, 0.6);
+    background: rgba(139, 92, 246, 0.08);
+    box-shadow: 0 15px 40px rgba(139, 92, 246, 0.15);
+}
+
+.contact-card > span {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    color: #9b6cff;
+    background: rgba(139, 92, 246, 0.10);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.contact-card small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.contact-card strong {
+    color: #fff;
+    font-size: 14px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 80px 20px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
     }
 }

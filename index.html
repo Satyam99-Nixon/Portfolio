@@ -19,7 +19,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
-    >
+    ><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="AI Assistant/style.css">
 </head>
 
 <body>
@@ -105,10 +106,25 @@
                 </div>
 
                 <div class="social-links">
-                    <a href="#" aria-label="GitHub">GH</a>
-                    <a href="#" aria-label="LinkedIn">in</a>
-                    <a href="#" aria-label="Email">@</a>
-                </div>
+    <a href="https://github.com/Satyam99-Nixon"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="GitHub">
+        GH
+    </a>
+
+    <a href="https://www.linkedin.com/feed/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="LinkedIn">
+        in
+    </a>
+
+    <a href="mailto:axnixongam@gmail.com"
+       aria-label="Email">
+        @
+    </a>
+</div>
 
             </div>
 
@@ -125,7 +141,7 @@
                 <div class="profile-card">
 
                  <div class="profile-placeholder">
-    <img src="./assets/profile.jpeg" alt="Satyam Sivam Barik">
+    <img src="./IMG_5041.png" alt="Satyam Sivam Barik">
 </div>
                     <div class="profile-info">
                         <p>Developer</p>
@@ -1356,5 +1372,163 @@
     </div>
 
 </section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="section-header">
+        <span class="section-label">GET IN TOUCH</span>
+        <h2>Let's Work Together</h2>
+        <p>Have a project or opportunity? Feel free to reach out.</p>
+    </div>
+
+    <div class="contact-content">
+        <a href="mailto:axnixongaming@gmail.com" class="contact-card">
+            <span>✉</span>
+            <div>
+                <small>Email</small>
+                <strong>axnixongaming@gmail.com</strong>
+            </div>
+        </a>
+
+        <a href="https://github.com/Satyam99-Nixon" target="_blank" class="contact-card">
+            <span>GH</span>
+            <div>
+                <small>GitHub</small>
+                <strong>Satyam99-Nixon</strong>
+            </div>
+        </a>
+
+        <a href="YOUR_LINKEDIN_URL" target="_blank" class="contact-card">
+            <span>in</span>
+            <div>
+                <small>LinkedIn</small>
+                <strong>Connect with me</strong>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- ==============================
+     SATYAM AI ASSISTANT
+     ============================== -->
+
+<div class="ai-assistant" id="aiAssistant">
+
+    <!-- Header -->
+    <div class="ai-header">
+
+        <div class="ai-profile">
+
+            <div class="ai-avatar">
+                ✦
+            </div>
+
+            <div>
+                <h3>Satyam AI</h3>
+
+                <span>
+                    <i></i>
+                    Online
+                </span>
+            </div>
+
+        </div>
+
+        <button
+            class="close-btn"
+            id="closeBtn">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- Chat -->
+    <div
+        class="chat-area"
+        id="chatArea">
+
+        <div class="message ai-message">
+
+            <div class="message-avatar">
+                ✦
+            </div>
+
+            <div class="message-content">
+
+                <p>
+                    Hi 👋 I'm Satyam's AI Assistant.
+                </p>
+
+                <p>
+                    Ask me anything about Satyam,
+                    his skills, projects,
+                    certifications or experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick Questions -->
+    <div class="quick-actions">
+
+        <button
+            onclick="sendQuickMessage('Tell me about Satyam')">
+            👨‍💻 About Satyam
+        </button>
+
+        <button
+            onclick="sendQuickMessage('What are Satyam skills?')">
+            ⚡ Skills
+        </button>
+
+        <button
+            onclick="sendQuickMessage('Show me Satyam projects')">
+            🚀 Projects
+        </button>
+
+        <button
+            onclick="sendQuickMessage('How can I contact Satyam?')">
+            📩 Contact
+        </button>
+
+    </div>
+
+
+    <!-- Input -->
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask me anything..."
+            autocomplete="off">
+
+        <button id="sendBtn">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Floating AI Button -->
+
+<button
+    class="ai-floating-btn"
+    id="openBtn"
+    aria-label="Open Satyam AI">
+
+    ✦
+
+</button>
+
+
+<!-- AI Assistant JavaScript -->
+<script src="AI Assistant/script.js"></script>
+
 </body>
 </html>

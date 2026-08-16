@@ -1,0 +1,958 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.15), transparent 35%),
+        #050505;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    color: white;
+}
+
+
+/* =========================
+   AI ASSISTANT
+========================= */
+
+.ai-assistant {
+    position: fixed;
+
+    right: 30px;
+    bottom: 95px;
+
+    width: 390px;
+    max-width: calc(100vw - 40px);
+
+    height: 600px;
+    max-height: calc(100vh - 120px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(12, 12, 18, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    z-index: 9999;
+
+    /* IMPORTANT */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(20px) scale(0.98);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+
+/* OPEN STATE */
+.ai-assistant.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.ai-header {
+    height: 78px;
+
+    padding: 15px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+
+.ai-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.ai-avatar,
+.message-avatar {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #4f46e5
+        );
+
+    box-shadow:
+        0 0 25px rgba(124, 58, 237, 0.4);
+}
+
+
+.ai-profile h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+
+.ai-profile span {
+    color: #888;
+    font-size: 11px;
+}
+
+
+.ai-profile span i {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 5px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+}
+
+
+.close-btn {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: #aaa;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+
+/* =========================
+   CHAT
+========================= */
+
+.chat-area {
+    flex: 1;
+
+    padding: 22px;
+
+    overflow-y: auto;
+}
+
+
+.message {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    font-size: 13px;
+}
+
+
+.message-content {
+    max-width: 85%;
+
+    padding: 13px 15px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    border-radius: 5px 16px 16px 16px;
+
+    color: #ddd;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.message-content p + p {
+    margin-top: 9px;
+}
+
+
+/* User message */
+
+.user-message {
+    justify-content: flex-end;
+}
+
+
+.user-message .message-content {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #5b21b6
+        );
+
+    border: none;
+
+    color: white;
+
+    border-radius: 16px 5px 16px 16px;
+}
+
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+
+.quick-actions {
+    display: flex;
+
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    overflow-x: auto;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+.quick-actions::-webkit-scrollbar {
+    display: none;
+}
+
+
+.quick-actions button {
+    flex-shrink: 0;
+
+    padding: 8px 11px;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+
+    background: rgba(124, 58, 237, 0.08);
+
+    color: #c4b5fd;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.quick-actions button:hover {
+    background: rgba(124, 58, 237, 0.2);
+
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+
+/* =========================
+   INPUT
+========================= */
+
+.chat-input {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+.chat-input input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: white;
+
+    font-size: 13px;
+}
+
+
+.chat-input input::placeholder {
+    color: #666;
+}
+
+
+.chat-input input:focus {
+    border-color: rgba(139, 92, 246, 0.6);
+}
+
+
+.chat-input button {
+    width: 45px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #4f46e5
+        );
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: 0.2s;
+}
+
+
+.chat-input button:hover {
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   FLOATING BUTTON
+========================= */
+
+.ai-floating-btn {
+    position: fixed;
+
+    right: 30px;
+    bottom: 30px;
+
+    width: 58px;
+    height: 58px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #4f46e5
+        );
+
+    box-shadow:
+        0 10px 35px rgba(124, 58, 237, 0.45);
+
+    z-index: 9998;
+
+    transition: 0.3s;
+}
+
+
+.ai-floating-btn:hover {
+    transform: scale(1.08);
+
+    box-shadow:
+        0 15px 45px rgba(124, 58, 237, 0.65);
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .ai-assistant {
+        right: 12px;
+        bottom: 82px;
+
+        width: calc(100% - 24px);
+
+        height: 70vh;
+
+        border-radius: 20px;
+    }
+
+    .ai-floating-btn {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+/* =========================
+   AI MESSAGE FIX
+========================= */
+
+.message.ai-message {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: fit-content;
+    max-width: 85%;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.message.ai-message .message-content {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: auto;
+    box-sizing: border-box;
+    overflow: visible;
+    white-space: normal;
+}
+
+.message.ai-message .message-content p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+/* =========================================
+   FINAL CHAT MESSAGE FIX
+   ========================================= */
+
+.message {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    width: auto !important;
+    max-width: 100% !important;
+
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+
+    align-self: stretch !important;
+
+    box-sizing: border-box !important;
+    overflow: visible !important;
+}
+
+
+/* AI message */
+.message.ai-message {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* AI message content */
+.message.ai-message .message-content {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    width: fit-content !important;
+    max-width: 85% !important;
+
+    flex: 0 1 auto !important;
+    flex-grow: 0 !important;
+    flex-shrink: 1 !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+    white-space: normal !important;
+
+    padding: 13px 15px !important;
+}
+
+
+/* AI paragraph */
+.message.ai-message .message-content p {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+
+    line-height: 1.6 !important;
+}
+
+
+/* User message */
+.message.user-message {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 0 auto !important;
+    flex-grow: 0 !important;
+
+    width: 100% !important;
+
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+}
+
+
+/* User bubble */
+.message.user-message .message-content {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    width: fit-content !important;
+    max-width: 70% !important;
+
+    flex: 0 1 auto !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Chat area */
+.chat-area {
+    height: auto !important;
+    min-height: 0 !important;
+
+    align-items: stretch !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+/* =========================================
+   FINAL AI CHAT MESSAGE ALIGNMENT
+   ========================================= */
+
+.ai-message {
+    width: 100% !important;
+    max-width: 100% !important;
+
+    display: flex !important;
+    align-items: flex-start !important;
+
+    gap: 10px !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* AI avatar */
+.ai-message .message-avatar {
+    flex: 0 0 32px !important;
+
+    width: 32px !important;
+    height: 32px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+
+/* AI bubble */
+.ai-message .message-content {
+    width: auto !important;
+    max-width: 85% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 1 auto !important;
+
+    padding: 14px 16px !important;
+
+    text-align: left !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+
+    white-space: normal !important;
+
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+
+/* AI text */
+.ai-message .message-content p {
+    margin: 0 0 10px 0 !important;
+    padding: 0 !important;
+
+    text-align: left !important;
+
+    line-height: 1.55 !important;
+
+    white-space: normal !important;
+
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+}
+
+
+/* Last paragraph shouldn't have extra margin */
+.ai-message .message-content p:last-child {
+    margin-bottom: 0 !important;
+}
+
+
+/* User message */
+.user-message {
+    width: 100% !important;
+
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-start !important;
+
+    box-sizing: border-box !important;
+}
+
+
+.user-message .message-content {
+    width: auto !important;
+    max-width: 70% !important;
+
+    text-align: left !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    box-sizing: border-box !important;
+}
+
+
+/* Chat area */
+.chat-area {
+    display: flex !important;
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    gap: 14px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    min-height: 0 !important;
+}
+
+
+/* Don't stretch individual messages */
+.chat-area > .message {
+    flex: 0 0 auto !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+/* =====================================================
+   SATYAM AI - FINAL PANEL FIX
+   ===================================================== */
+
+.ai-assistant {
+    position: fixed !important;
+
+    right: 30px !important;
+    bottom: 95px !important;
+
+    width: 390px !important;
+    height: 600px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    background: rgba(12, 12, 18, 0.98) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 24px !important;
+
+    overflow: hidden !important;
+
+    z-index: 99999 !important;
+
+    opacity: 0 !important;
+    visibility: hidden !important;
+
+    transform: translateY(20px) scale(0.96) !important;
+
+    pointer-events: none !important;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease !important;
+}
+
+
+/* OPEN STATE */
+
+.ai-assistant.active {
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    transform: translateY(0) scale(1) !important;
+
+    pointer-events: auto !important;
+}
+
+
+/* HEADER */
+
+.ai-header {
+    flex-shrink: 0 !important;
+
+    height: 70px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    padding: 0 18px !important;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+
+/* CHAT */
+
+.chat-area {
+    flex: 1 !important;
+
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 14px !important;
+
+    padding: 18px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+
+/* QUICK BUTTONS */
+
+.quick-actions {
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+
+    gap: 7px !important;
+
+    padding: 10px 12px !important;
+
+    overflow-x: auto !important;
+}
+
+
+/* INPUT */
+
+.chat-input {
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 8px !important;
+
+    padding: 12px !important;
+
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+
+/* FLOATING BUTTON */
+
+.ai-floating-btn {
+    position: fixed !important;
+
+    right: 30px !important;
+    bottom: 25px !important;
+
+    width: 58px !important;
+    height: 58px !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    cursor: pointer !important;
+
+    font-size: 25px !important;
+
+    z-index: 100000 !important;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    ) !important;
+
+    color: white !important;
+
+    box-shadow:
+        0 0 25px rgba(124,58,237,0.55) !important;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .ai-assistant {
+        right: 12px !important;
+        bottom: 85px !important;
+
+        width: calc(100vw - 24px) !important;
+        height: calc(100vh - 120px) !important;
+
+        max-height: 650px !important;
+    }
+
+    .ai-floating-btn {
+        right: 18px !important;
+        bottom: 18px !important;
+    }
+}
+/* =================================
+   AI RESPONSE FORMATTING
+   ================================= */
+
+.ai-response {
+    width: 100%;
+    line-height: 1.7;
+    font-size: 14px;
+    color: #f2f2f2;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.ai-response strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.ai-response ul {
+    margin: 10px 0;
+    padding-left: 22px;
+}
+
+.ai-response li {
+    margin: 6px 0;
+    padding-left: 3px;
+}
+
+.ai-response h3,
+.ai-response h4 {
+    margin: 12px 0 7px;
+    color: #ffffff;
+}
+
+.ai-response h3 {
+    font-size: 16px;
+}
+
+.ai-response h4 {
+    font-size: 15px;
+}
+
+.ai-response code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(124, 58, 237, 0.15);
+    color: #c4b5fd;
+    font-family: monospace;
+}
+
+.ai-response br {
+    line-height: 1.7;
+}
